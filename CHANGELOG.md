@@ -6,6 +6,16 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [v0.1.4] - 2026-12-12
+
+### Changed
+- Updated upstream base to Bruce `dev` @ `6c8ae73470bdac71320b749105a3291f476445f9`
+  (2026-12-08; includes the merged #3158 menu/touch rework).
+- Regenerated the board-only patch 0001 against the new locked commit.
+
+### Fixed
+- Board patch re-validated against the new locked commit.
+
 ## [v0.1.3] - 2026-11-22
 
 ### Changed
@@ -64,7 +74,8 @@ Initial community build for the Freenove FNK0104B (FNK0104AB), based on Bruce
 
 Upstream pull requests: #3070, #3071, #3072, #3073.
 
-[Unreleased]: https://github.com/chinderdelis/bruce-freenove-fnk0104b/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/chinderdelis/bruce-freenove-fnk0104b/compare/v0.1.4...HEAD
+[v0.1.4]: https://github.com/chinderdelis/bruce-freenove-fnk0104b/releases/tag/v0.1.4
 [v0.1.3]: https://github.com/chinderdelis/bruce-freenove-fnk0104b/releases/tag/v0.1.3
 [v0.1.2]: https://github.com/chinderdelis/bruce-freenove-fnk0104b/releases/tag/v0.1.2
 [v0.1.1]: https://github.com/chinderdelis/bruce-freenove-fnk0104b/releases/tag/v0.1.1

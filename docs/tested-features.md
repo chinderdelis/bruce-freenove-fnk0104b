@@ -2,6 +2,38 @@
 
 Board: Freenove FNK0104B (ESP32-S3R8, 16 MB flash, 8 MB PSRAM).
 
+## v0.1.4 — Bruce `dev` @ `6c8ae73` (2026-12-12, hardware sanity)
+
+Environment: `Freenove-FNK0104AB` built from `release/v0.1.4` (clean
+`dev` @ `6c8ae73`, which includes the merged #3158 menu/touch rework, plus
+board-only patch 0001). The locally built merged image was flashed at `0x0`
+with esptool on the Freenove board. The published release artifact was then
+also downloaded and verified.
+
+| Check | Result |
+| --- | --- |
+| Freenove-FNK0104AB build | PASS (local 4,704,784 bytes; release 4,704,864 bytes) |
+| ES3C28P regression build | PASS (4,704,304 bytes) |
+| Patch 0001 on clean `6c8ae73` | applies cleanly; board-only (content unchanged) |
+| Flash + verify | PASS (esptool, hash verified) |
+| Boot | reaches `first-mainMenu` (~7.8 s); SD mounts; no new errors from #3158 |
+| Battery ADC | `[BAT] 94% charging=1 adc=2050mV batt~4100mV` |
+| RGB LED | `led rgb 255 0 0` → `FF0000`; `led off` → `000000` |
+| I2C bus | `i2c` finds `0x18` (ES8311) and `0x38` (FT6336G) |
+| Audio output | `tone 440 500` → `ES8311 speaker enabled/disabled` |
+| Config brightness | `settings bright` → `100` |
+| SD card | PASS (read-only mount/list: card contents listed; no write/format test) |
+| Touch / brightness menu | PASS (drag + `Sel` with serial monitor closed; no freeze, post-#3158) |
+| HID/BadUSB, BLE keyboard | not tested (unchanged) |
+
+Release asset: `Bruce-Freenove-FNK0104AB.bin` (4,704,864 bytes, sha256
+`ecf99d37914a42e065fe0283b275b0a4696eb56faa2461ab6daeb1b56aeae484`);
+`sha256sum -c` and `gh attestation verify` PASS.
+
+Known upstream CLI quirks remain: `screen brightness` prints
+"Settings led brightness to X%"; help lists `i2c scan` but the parser accepts
+only `i2c`.
+
 ## v0.1.3 — Bruce `dev` @ `b8207a08` (2026-11-22, hardware sanity)
 
 Environment: `Freenove-FNK0104AB` built from `release/v0.1.3` (clean

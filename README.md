@@ -110,6 +110,14 @@ Useful environment variables:
 
 See [`docs/releasing.md`](docs/releasing.md).
 
+## Upstream reference
+
+[`reference/upstream/boards/Freenove-FNK0104AB/interface.cpp`](reference/upstream/boards/Freenove-FNK0104AB/interface.cpp)
+is an unmodified snapshot of the upstream board file at the commit recorded in
+[`upstream.lock`](upstream.lock). It is not used by `bootstrap.sh`, the patch
+scripts or CI; those clone the pinned upstream commit and apply
+[`patches/`](patches). See [`reference/upstream/README.md`](reference/upstream/README.md).
+
 ## Pinout (summary)
 
 | Function | Pins |
